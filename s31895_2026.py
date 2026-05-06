@@ -1,3 +1,10 @@
+"""
+Numer albumu: s31895
+Data: 2026-05-06
+Opis: Program generujący losowe sekwencje DNA w formacie FASTA wraz z analizą statystyk,
+      wyszukiwaniem motywów, transkrypcją oraz translacją.
+"""
+
 import random
 
 
@@ -81,6 +88,10 @@ def validate_positive_int(prompt: str,
 
 
 def motyw(prompt: str, sequence: str) -> []:
+    """
+        Wyszukuje pozycje wszystkich wystąpień podanego motywu w sekwencji.
+        Zwraca listę pozycji indeksowanych od 1.
+        """
     motywLength = len(prompt)
     pos = []
 
@@ -91,6 +102,11 @@ def motyw(prompt: str, sequence: str) -> []:
 
 
 def komplemntarne(sequence: str):
+    """
+        Generuje i zwraca parę: nić komplementarną oraz nić odwrotnie komplementarną
+        dla podanej sekwencji wejściowej.
+        """
+
     kompl = ''
     for i in range(0, len(sequence)):
         if sequence[i] == 'A':
@@ -107,6 +123,11 @@ def komplemntarne(sequence: str):
 
 
 def transkrypcja(sequence: str) -> str:
+    """
+        Przeprowadza proces transkrypcji DNA na mRNA poprzez zamianę
+        wszystkich wystąpień tyminy (T) na uracyl (U).
+        """
+
     return sequence.replace('T', 'U')
 
 
@@ -114,6 +135,8 @@ def translacja(sequence: str) -> str:
     """
     Dokonuje translacji DNA na białko z użyciem standardowej tablicy kodonów.
     """
+
+    #dictionary wszystkich mozliwych kodonów ACTG
     codon_table = {
         'ATA': 'I', 'ATC': 'I', 'ATT': 'I', 'ATG': 'M', 'ACA': 'T', 'ACC': 'T', 'ACG': 'T', 'ACT': 'T',
         'AAC': 'N', 'AAT': 'N', 'AAA': 'K', 'AAG': 'K', 'AGC': 'S', 'AGT': 'S', 'AGA': 'R', 'AGG': 'R',
@@ -169,12 +192,11 @@ def main():
     # podpunkt 4
     komp, odwrotna = komplemntarne(sequence)
 
-    #podpunkt 5
+    # podpunkt 5
     tra = transkrypcja(sequence)
 
-    #podpunkt 6
+    # podpunkt 6
     bialko = translacja(sequence)
-
 
     # Formatowanie i zapis do pliku FASTA
     fasta_content = format_fasta(seq_id, description, sequence_with_name)
@@ -185,6 +207,7 @@ def main():
 
     filename = f"{seq_id}.fasta"
 
+    #zapis do pliku
     with open(filename, 'w') as f:
         f.write(fasta_content + "\n")
         f.write(fasta_komplemntarne + "\n")
